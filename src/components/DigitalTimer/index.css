@@ -1,0 +1,111 @@
+.digital-meter-bg{
+  background:linear-gradient(to right,#ffffff, #cffcf1);
+  height:100vh;
+  padding-top: 30px;
+  padding-left: 150px;
+}
+.Digi-meter-heading{
+    font-size: 30px;
+    font-weight: bold;
+    font-family: 'roboto';
+    color:#0f172a;
+    text-align: center;
+}
+.digital-meter-container{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.digital-meter-display-section{
+    background-image:url("https://assets.ccbp.in/frontend/react-js/digital-timer-elapsed-bg.png");
+    height:550px;
+    width:550px;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.digital-show-section{
+    height:200px;
+    width:200px;
+    border-radius:100px;
+    background-color: #ffffff;
+    align-self: center;
+    margin:auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.timer{
+    color:#00d9f5;
+    font-weight:bold;
+}
+
+.pause-play-text{
+   color: #1e293b;
+   font-family:'roboto';
+   font-weight:bold ;
+}
+.btn-section{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+.btn{
+    background-color: #00000000;
+    border:none;
+}
+.btn-logo{
+    height:30px;
+    width:30px;
+}
+.btn-text{
+    color:#0f172a;
+    font-size: 25px;
+    font-weight: bold;
+    margin-left:10px;
+    margin-right:10px;
+}
+.btn-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+     align-items: center;
+}
+.timer-set-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.timer-desc{
+    color: #1e293b;
+    font-size: 20px;
+    font-weight: 500;
+}
+.timer-bg{
+    background:linear-gradient(to right, #00d9f5, #defafe,#cffcf1);
+    width:80px;
+    height:60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.increment-decrement-btn{
+   color:#0f172a;
+   font-size: 25px;
+   background-color: #00000000;
+   border:none;
+   font-weight: bold;
+   margin-right:10px;
+}
+.timer-text{
+    color: #0f172a;
+    font-size: 25px;
+    text-align: center;
+}
+.digital-meter-function-section{
+ text-align: center;
+ margin-left:20px;
+}
