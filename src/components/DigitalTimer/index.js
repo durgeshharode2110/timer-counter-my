@@ -1,12 +1,12 @@
 import {Component} from 'react'
-
 import './index.css'
 
 const initialState = {
   currentMinuteTimer: 25,
-  displayTimer: '25:00',
+  timeInSeconds: 25 * 60,
   isRunningTimer: false,
 }
+
 class DigitalTimer extends Component {
   state = initialState
 
@@ -23,29 +23,25 @@ class DigitalTimer extends Component {
     } else {
       this.intervalId = setInterval(this.tick, 1000)
     }
-    this.setState(prevState => ({isRunningTimer: !prevState.isRunningTimer}))
+    this.setState(prev => ({isRunningTimer: !prev.isRunningTimer}))
   }
 
   decrementTimer = () => {
-    const {isRunningTimer} = this.state
-    if (!isRunningTimer) {
-      this.setState(prevState => ({
-        currentTimer: prevState.currentTimer - 1,
-        displayTimer: `${
-          parseInt(prevState.displayTimer.split(':')[0]) - 1
-        }:00`,
+    const {currentMinuteTimer, isRunningTimer} = this.state
+    if (!isRunningTimer && currentMinuteTimer > 1) {
+      this.setState(prev => ({
+        currentMinuteTimer: prev.currentMinuteTimer - 1,
+        timeInSeconds: (prev.currentMinuteTimer - 1) * 60,
       }))
     }
   }
 
   incrementTimer = () => {
-    const {isRunningTimer} = this.state
+    const {isRunningTimer, currentMinuteTimer} = this.state
     if (!isRunningTimer) {
-      this.setState(prevState => ({
-        currentTimer: prevState.currentTimer + 1,
-        displayTimer: `${
-          parseInt(prevState.displayTimer.split(':')[0]) + 1
-        }:00`,
+      this.setState(prev => ({
+        currentMinuteTimer: prev.currentMinuteTimer + 1,
+        timeInSeconds: (prev.currentMinuteTimer + 1) * 60,
       }))
     }
   }
@@ -56,30 +52,32 @@ class DigitalTimer extends Component {
   }
 
   tick = () => {
-    const {displayTimer} = this.state
-    let minuteCount = parseInt(displayTimer.split(':')[0])
-    let secondsCount = parseInt(displayTimer.split(':')[1])
-    if (secondsCount < 60 && secondsCount > 0) {
-      secondsCount -= 1
-      if (secondsCount < 10) {
-        secondsCount = `0${secondsCount}`
-      }
+    const {timeInSeconds} = this.state
+    if (timeInSeconds > 0) {
+      this.setState(prev => ({
+        timeInSeconds: prev.timeInSeconds - 1,
+      }))
     } else {
-      secondsCount = 59
+      this.clearTimerInterval()
+      this.setState({isRunningTimer: false})
     }
+  }
 
-    if (secondsCount <= 0) {
-      minuteCount -= 1
-      if (minuteCount < 10) {
-        minuteCount = `${minuteCount}`
-      }
-    }
+  formattedTime = () => {
+    const {timeInSeconds} = this.state
+    const minutes = Math.floor(timeInSeconds / 60)
+    const seconds = timeInSeconds % 60
 
-    this.setState({displayTimer: `${minuteCount}:${secondsCount}`})
+    const minStr = minutes < 10 ? `0${minutes}` : minutes
+    const secStr = seconds < 10 ? `0${seconds}` : seconds
+
+    return `${minStr}:${secStr}`
   }
 
   render() {
-    const {currentMinuteTimer, isRunningTimer, displayTimer} = this.state
+    const {currentMinuteTimer, isRunningTimer} = this.state
+    const displayTimer = this.formattedTime()
+
     return (
       <div className="digital-meter-bg">
         <h1 className="Digi-meter-heading">Digital Timer</h1>
@@ -89,17 +87,18 @@ class DigitalTimer extends Component {
               <div>
                 <h1 className="timer">{displayTimer}</h1>
                 <p className="pause-play-text">
-                  {`${isRunningTimer ? 'running' : 'Paused'}`}
+                  {isRunningTimer ? 'Running' : 'Paused'}
                 </p>
               </div>
             </div>
           </div>
+
           <div className="digital-meter-function-section">
             <div className="btn-container">
               <div className="btn-section">
                 <button
-                  type="button"
                   className="btn"
+                  type="button"
                   onClick={this.onStartPauseTimer}
                 >
                   <img
@@ -112,10 +111,11 @@ class DigitalTimer extends Component {
                     alt={isRunningTimer ? 'pause icon' : 'play icon'}
                   />
                   <p className="btn-text">
-                    {`${isRunningTimer ? 'Pause' : 'Start'}`}
+                    {isRunningTimer ? 'Pause' : 'Start'}
                   </p>
                 </button>
               </div>
+
               <div className="btn-section">
                 <button type="button" className="btn" onClick={this.resetTimer}>
                   <img
@@ -127,7 +127,8 @@ class DigitalTimer extends Component {
                 </button>
               </div>
             </div>
-            <p className="timer-desc">Set Timer limit</p>
+
+            <p className="timer-desc">Set Timer Limit</p>
             <div className="timer-set-container">
               <button
                 className="increment-decrement-btn"
@@ -136,9 +137,11 @@ class DigitalTimer extends Component {
               >
                 -
               </button>
+
               <div className="timer-bg">
-                <p className="timer-text">{`${currentMinuteTimer}`}</p>
+                <p className="timer-text">{currentMinuteTimer}</p>
               </div>
+
               <button
                 className="increment-decrement-btn"
                 type="button"
